@@ -41,8 +41,8 @@
 
         function draw() { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
-            ctx.fillStyle = "purple";
             ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+            ctx.fillStyle = "purple";
 
             const barWidth = canvas.width / data.length; // define a bar width
 
