@@ -33,6 +33,7 @@
                 source.connect(analyzer);
                 analyzer.connect(audioCtx.destination);
                 analyzer.fftSize = 512;
+                analyzer.smoothingTimeConstant = 0.5;
                 data = new Uint8Array(analyzer.frequencyBinCount);
                 draw();
             }
