@@ -48,14 +48,14 @@
 
         function draw() { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
-            analyzer.getByteTimeDoaminData(timeData);
-            ctx,fillStyle = "rgba(7, 7, 15, 0.28)";
+            analyzer.getByteTimeDomainData(timeData);
+            ctx.fillStyle = "rgba(7, 7, 15, 0.28)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
             let bassSum = 0;
             for (let i = 0; i < 12; i++) bassSum += data[i];
-            const bass = bassSum
+            const bass = bassSum (12 * 255);
 
             const barWidth = canvas.width / data.length; // define a bar width
 
