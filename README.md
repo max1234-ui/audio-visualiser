@@ -1,2 +1,7 @@
 # audio visualiser
 
+Here is my awesome audio visualiser :
+it visualises audio with bars, spinning circle thing and ofc particles check it out its cool :)
+<img width="801" height="299" alt="Screenshot 2026-12-23 014701" src="https://github.com/user-attachments/assets/efd5a2ea-3d93-42f7-932c-37f6119ac503" />
+
+
