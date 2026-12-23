@@ -18,6 +18,11 @@
         let audioCtx; // lets us interact with the browser's audio
         let analyzer; // the audio analyzer!
         let data; // frequency data
+        let timeData;
+        let rotation = 0;
+        const particles = Array.from({length: 90}, () => ({angle:Math.random() * Math.PI * 2, radius:40 + Math.random() *220, speed: 0.4 + Math.random() * 1.2, size: 1 + Math.random() * 2.5, hue:Math.random() * 360 }))
+
+
 
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
@@ -34,15 +39,16 @@
                 analyzer.connect(audioCtx.destination);
                 analyzer.fftSize = 512;
                 analyzer.smoothingTimeConstant = 0.5;
+                timeData = new Uint8Array(analyzer.fftSize);
                 data = new Uint8Array(analyzer.frequencyBinCount);
                 draw();
-            }
+            }                                                                   
             audioCtx.resume();
         };
 
         function draw() { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
-            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+            analyzer.getByteTimeDoaminData(timeData);
 
             const barWidth = canvas.width / data.length; // define a bar width
 
