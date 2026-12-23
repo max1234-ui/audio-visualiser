@@ -56,7 +56,15 @@
             let bassSum = 0;
             for (let i = 0; i < 12; i++) bassSum += data[i];
             const bass = bassSum (12 * 255);
-
+            for (const p of particles){
+                p.radius += p.speed * (0.4 + bass * 4.5);
+                p.agle += 0.004 + bass * 0.015;
+                if (p.radius > Math.max(cx, cy)) p.radius= 55 + bass * 30;
+                ctx.fillStyle = `hsla(${(p.hue + bass * 120) % 360}, 90%, 65%, ${0.35 + bass * 0.6})`;
+                ctx.beginPath();
+                ctx.arc(cx + Math.xos(p.angle) * p.radius, cy + Math.sin(p.angle) * p.radius, p.size + bass * 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
             const barWidth = canvas.width / data.length; // define a bar width
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
