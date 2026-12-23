@@ -70,7 +70,7 @@
             for (let i = 0; i < data.length; i++) {
                 const amp = data[i] / 255;
                 const halfHeight = amp * (canvas.height * 0.36);
-                ctx.fillStyle = `hsla(${200 + amp * 140}, 85%, ${45 + amp * 25}, 0.22)`;
+                ctx.fillStyle = `hsla(${200 + amp * 140}, 85%, ${45 + amp * 25}%, 0.22)`;
                 ctx.fillRect(i * barWidth, cy - halfHeight, barWidth, halfHeight * 2);
             }
 
@@ -94,12 +94,12 @@
                 const sliceAngle = (i / timeData.length) * Math.PI * 2 - rotation * 1.5;
                 const r = baseRadius - 12 + ((timeData[i] - 128) / 128) * 24;
                 const wx = cx + Math.cos(sliceAngle) * r;
-                const wy = cy + Math.cos(sliceAngle) * r;
+                const wy = cy + Math.sin(sliceAngle) * r;
                 if (i === 0) ctx.moveTo(wx, wy);
-                else ctx/lineTo(wx, wy);
+                else ctx.lineTo(wx, wy);
             }
             ctx.closePath();
-            ctx.strokeStyle = `hsla(${180 + bass * 160}, 100 %, 75%, 0.9)`;
+            ctx.strokeStyle = `hsla(${180 + bass * 160}, 100%, 75%, 0.9)`;
             ctx.lineWidth = 2;
             ctx.stroke();
 
